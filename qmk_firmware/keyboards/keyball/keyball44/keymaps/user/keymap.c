@@ -125,22 +125,22 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_DEFAULT] = LAYOUT_universal(
         // 基本レイヤー: 文字入力の主軸。Tap/Holdやレイヤー移動を多用する。
         KC_ESC, KC_Q, KC_W, KC_E, KC_R, KC_T, KC_Y, KC_U, KC_I, KC_O, KC_P, KC_BSPC,
-        LCTL_T(KC_CAPS), LSFT_T(KC_A), KC_S, KC_D, LT(_BRACKET, KC_F), LT(_ARROW, KC_G), KC_H, KC_J, KC_K, KC_L, RSFT_T(KC_MINS), LCTL_T(KC_ENT),
-        LALT_T(KC_TAB), LALT_T(KC_Z), LGUI_T(KC_X), LCTL_T(KC_C), KC_V, LT(_MOUSE, KC_B), KC_N, KC_M, LCTL_T(KC_COMM), LGUI_T(KC_DOT), LALT_T(KC_SLSH), S(KC_INT1),
-        S(JP_BSLS), LALT_T(KC_CAPS), LGUI_T(KC_TAB), LCTL_T(KC_ENT), KC_LNG6, LT(_ARROW, KC_BSPC), LT(_NUMBER, KC_SPC), _______, _______, TO(_ARROW)),
+        LSFT_T(KC_CAPS), LSFT_T(KC_A), KC_S, KC_D, LT(_BRACKET, KC_F), LT(_ARROW, KC_G), KC_H, KC_J, KC_K, KC_L, RSFT_T(KC_MINS), LSFT_T(KC_ENT),
+        LALT_T(KC_TAB), LALT_T(KC_Z), LGUI_T(KC_X), LCTL_T(KC_C), KC_V, LT(_MOUSE, KC_B), KC_N, KC_M, LCTL_T(KC_COMM), LGUI_T(KC_DOT), LALT_T(KC_SLSH), SCRL_MO),
+        S(JP_BSLS), LSFT_T(KC_CAPS), LGUI_T(KC_TAB), LCTL_T(KC_ENT), LALT_T(KC_CAPS), LT(_ARROW, KC_ENT), LT(_NUMBER, KC_SPC), _______, _______, TG(_ARROW)),
 
     [_NUMBER] = LAYOUT_universal(
         // 数字/記号レイヤー: 右手側中心で数字と記号を集約。
         _______, S(KC_1), JP_AT, S(KC_3), S(KC_4), S(KC_5), JP_CIRC, S(KC_6), JP_ASTR, S(KC_8), S(KC_9), _______,
         _______, LSFT_T(KC_1), KC_2, KC_3, LT(_BRACKET, KC_4), LT(_MOUSE, KC_5), KC_6, KC_7, KC_8, KC_9, LSFT_T(KC_0), _______,
-        _______, LCTL_T(JP_BSLS), S(JP_AT), S(JP_CIRC), S(JP_BSLS), S(JP_YEN), KC_PPLS, KC_MINS, _______, _______, _______, _______,
+        _______, LALT_T(JP_BSLS), S(JP_AT), S(JP_CIRC), S(JP_BSLS), S(JP_YEN), KC_PPLS, KC_MINS, _______, _______, _______, _______,
         _______, _______, _______, _______, _______, _______, _______, _______, _______, TO(_DEFAULT)),
 
     [_BRACKET] = LAYOUT_universal(
         // 括弧/編集系レイヤー: かっこ類や移動系をまとめる。
-        _______, KC_F1, KC_F2, KC_F3, XXXXXXX, KC_F4, KC_ESC, JP_LBRC, JP_RBRC, KC_DEL, KC_BSPC, _______,
-        _______, KC_F5, KC_F6, KC_F7, XXXXXXX, KC_F8, S(KC_2), S(JP_LBRC), S(JP_RBRC), JP_SCLN, JP_COLN, _______,
-        _______, KC_F9, KC_F10, KC_F11, XXXXXXX, KC_F12, S(KC_7), S(KC_8), S(KC_9), KC_TAB, KC_ENT, _______,
+        _______, KC_F1, KC_F2, KC_F3, XXXXXXX, KC_F4, KC_ESC, S(JP_LBRC), S(JP_RBRC), KC_DEL, KC_BSPC, _______,
+        _______, KC_F5, KC_F6, KC_F7, XXXXXXX, KC_F8, S(KC_2), JP_LBRC, JP_RBRC, JP_SCLN, JP_COLN, _______,
+        _______, KC_F9, KC_F10, KC_F11, XXXXXXX, KC_F12, S(KC_7), S(KC_8), S(KC_9), JP_YEN, JP_BSLS, _______,
         _______, _______, _______, _______, _______, _______, _______, _______, _______, _______),
 
     [_ARROW] = LAYOUT_universal(
@@ -148,14 +148,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, _______, _______, _______, _______, _______, SCRL_MO, S(KC_F10), KC_BTN1, KC_BTN2, KC_BTN4, _______,
         _______, _______, _______, _______, _______, _______, KC_LEFT, KC_DOWN, KC_UP, KC_RGHT, KC_LSFT, _______,
         _______, _______, _______, _______, _______, _______, KC_HOME, KC_PGDN, KC_PGUP, KC_END, KC_LCTL, _______,
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______),
+        _______, _______, _______, _______, _______, LSFT_T(KC_ENT), LCTL_T(KC_SPC), _______, _______, _______),
 
     [_MOUSE] = LAYOUT_universal(
         // マウスレイヤー: 移動/スクロール/クリックをまとめる。
-        _______, _______, _______, _______, _______, _______, SCRL_MO, S(KC_F10), KC_BTN1, KC_BTN2, KC_BTN4, _______,
-        _______, _______, _______, _______, _______, _______, KC_LEFT, KC_DOWN, KC_UP, KC_RGHT, KC_LSFT, _______,
-        _______, _______, _______, _______, _______, _______, KC_HOME, KC_PGDN, KC_PGUP, KC_END, KC_LCTL, _______,
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______),
+        _______, KC_F1, KC_F2, KC_F3, KC_F4, _______, SCRL_MO, S(KC_F10), KC_BTN1, KC_BTN2, KC_BTN4, _______,
+        _______, KC_F5, KC_F6, KC_F7, KC_F8, _______, KC_LEFT, KC_DOWN, KC_UP, KC_RGHT, KC_LSFT, _______,
+        _______, KC_F9, KC_F10, KC_F11, KC_F12, _______, KC_HOME, KC_PGDN, KC_PGUP, KC_END, KC_LCTL, _______,
+        _______, _______, _______, _______, _______, LT(_ARROW, KC_ENT), LT(_NUMBER, KC_SPC),  _______, _______, _______),
 
     [_MISC] = LAYOUT_universal(
         // その他レイヤー: 設定系・速度・スナップなど補助機能を集約。
